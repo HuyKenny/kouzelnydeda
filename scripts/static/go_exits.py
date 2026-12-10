@@ -3,7 +3,7 @@
 scripts/cloudflare-free/go-z-d1.py, which froze the live sites on 23. 11. 2026).
 
 Mirrors handleGo() of the shop template: https + partner host allow-list, inactive/unsafe -> the offer page,
-Slevomat/Zľavomat utm_content=go. site.json "go" picks the shape:
+Slevomat/Zľavomat utm_content = placement from ?ctx= (set in the browser; stored value "go" is the fallback). site.json "go" picks the shape:
   "products"  /go/<product id>/          (kouzelnydeda, kuzelnemiesta)
   "go_slug"   /go/<offer go_slug>/       (alkoholicky, eroka; legacy go_legacy slugs -> product page)
   "kakapo"    /go/<offer id>/ + /akce/<product id>/
@@ -35,8 +35,17 @@ def https(url):
     return isinstance(url, str) and url.startswith("https://") and bool(re.fullmatch(r"[\x21-\x7e]{1,8192}", url))
 
 
-def page(target):
+def page(target, placement=False):
+    """placement=True (Slevomat/Zlavomat): the partner reports utm_content per click, so the page takes the placement from
+    /go/<id>/?ctx=<placement> (same sanitising as handleGo of the SSR) and falls back to the stored value after 3 s without JS."""
     a = html.escape(target, quote=True)
+    if placement:
+        js = ("var c=(new URLSearchParams(location.search).get('ctx')||'go').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,48)||'go';"
+              "location.replace(" + json.dumps(target) + ".replace(/([?&]utm_content=)[^&]*/,'$1'+c))")
+        return ('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+                f'<meta http-equiv="refresh" content="3;url={a}"><title>Přesměrování…</title>'
+                f'<script>{js}</script>'
+                f'<a href="{a}" rel="nofollow sponsored">Pokračovat</a>')
     return ('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
             f'<meta http-equiv="refresh" content="0;url={a}"><title>Přesměrování…</title>'
             f'<script>location.replace({json.dumps(target)})</script>'
@@ -46,6 +55,7 @@ def page(target):
 def exits(site, con):
     q = lambda sql: [dict(r) for r in con.execute(sql)]
     out, bad = {}, 0
+    placement = set()  # exits whose utm_content follows ?ctx= (Slevomat/Zlavomat)
     shape = site.get("go", "products")
     if shape == "kakapo":
         for row in q("SELECT o.id, o.affiliate_url AS u, h.slug AS hs, CASE WHEN o.active = 1 AND h.hidden = 0 "
@@ -74,7 +84,11 @@ def exits(site, con):
                 t = f"/{row['slug']}/"
             elif row["source"] in ("slevomat", "zlavomat"):
                 t = re.sub(r"([?&]utm_content=)[^&]*", r"\1go", t)
+                # Slevomat wants the campaign domain without a dot (..._kouzelnydedaCZ); older rows still carry "kouzelnydeda.cz"
+                t = re.sub(r"(utm_campaign=[^&]*_)(kouzelnydeda)\.cz", r"\1\2CZ", t)
+                placement.add(f"go/{row['id']}")
             out[f"go/{row['id']}"] = t
+    out["__placement__"] = placement
     return out, bad
 
 
@@ -83,13 +97,14 @@ def write(site, out_dir, db_path):
     con.row_factory = sqlite3.Row
     ex, bad = exits(site, con)
     con.close()
+    placement = ex.pop("__placement__", set())
     n = 0
     for key, t in ex.items():
         if not re.fullmatch(r"(go|akce)/[a-z0-9-]{1,200}", key):
             continue
         d = Path(out_dir) / key
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(t), encoding="utf-8")
+        (d / "index.html").write_text(page(t, key in placement), encoding="utf-8")
         n += 1
     print(f"exits: {n} pages ({bad} inactive/outside the allow-list -> offer page)", flush=True)
     if site.get("redirect_pages"):

@@ -33,8 +33,8 @@ export const FEEDS: FeedDef[] = [
 ];
 
 /** Slevomat affiliate UTM in the documented shape (Kenny 30. 10. 2026; WP All Import used "svk…kouzelnydedaCZ").
- *  utm_content is the placement of the click — /go/ rewrites it per click (detail-pobyty, karta-darek-pro-muze …). */
-export const SLEVOMAT_CAMPAIGN = 'dis_akv_gen_cze_all_buy_q6q55khb_kouzelnydeda.cz';
+ *  utm_content is the placement of the click — the static /go/ page rewrites it from ?ctx= in the browser (scripts/static/go_exits.py). */
+export const SLEVOMAT_CAMPAIGN = 'dis_akv_gen_cze_all_buy_q6q55khb_kouzelnydedaCZ';
 export function affiliateUrl(src: Source, id: string, url: string): string {
   if (src === 'slevomat') {
     return `${url}?utm_source=affiliate&utm_medium=cpc&utm_campaign=${SLEVOMAT_CAMPAIGN}&utm_content=${id}&utm_term=q6q55khb`;
