@@ -37,6 +37,8 @@ export async function dispatch(db: D1Database, pathname: string): Promise<Route>
   if (!seg.length) return page > 1 ? { kind: 'search', page } : { kind: 'notfound' };
   const s = seg.map((x) => x.toLowerCase());
   if (s[0] === 'lokalita' && s.length === 2) return { kind: 'city', city: s[1]!, page };
+  // Amazing Places ended the partnership (advertiser's request, 11. 12. 2026): its brand page goes to the home page
+  if (s[0] === 'brand' && s[1] === 'amazing-places') return { kind: 'redirect', to: '/' };
   if (s[0] === 'brand' && s.length === 2) return { kind: 'store', store: s[1] === 'skvelecesko' ? 'skvele-cesko' : s[1]!, page };
   if (s[0] === 'blog' && s.length === 1) return { kind: 'blog', page };
   // Rank Math stripped the category base: /category/<x>/ → /<x>/

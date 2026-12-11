@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ALLOWED = ['slevomat.cz', 'ehub.cz', 'adrop.cz', 'zazitky.cz', 'dognet.com', 'jdoqocy.com', 'anrdoezrs.net', 'kqzyfj.com',
-           'tkqlhce.com', 'dpbolvw.net', 'affiliateport.eu', 'radynacestu.cz', 'amazingplaces.cz', 'zlavomat.sk',
+           'tkqlhce.com', 'dpbolvw.net', 'affiliateport.eu', 'radynacestu.cz', 'zlavomat.sk',
            'dognet.sk', 'awin1.com', 'heureka.cz', 'heureka.sk', 'adrop.sk']
 
 

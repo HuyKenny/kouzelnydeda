@@ -49,11 +49,6 @@ const P: Record<string, Partner> = {
     perks: ['Zájezd s dopravou, ubytováním a průvodcem podle programu', 'Vyberete si konkrétní termín', 'Podrobný program a co je v ceně najdete v nabídce', 'Rezervujete přímo u cestovní kanceláře'],
     trust: 'Rezervace u Rady na cestu · cena je stejná jako u cestovní kanceláře',
   },
-  'amazing-places': {
-    name: 'Amazing Places', color: '#2E7D6B', verb: 'Zjistit termíny a cenu', unit: 'za noc', voucher: false,
-    perks: ['Ručně vybrané ubytování s příběhem', 'Cena je uvedená za noc, termín si zvolíte na webu místa', 'Místo přijímá dárkové vouchery Amazing Places', 'Rezervace přímo u provozovatele'],
-    trust: 'Rezervace přes Amazing Places · cena je stejná jako u provozovatele',
-  },
   futbaltour: {
     name: 'FutbalTour', color: '#0E7C3A', verb: 'Rezervovat zájezd', voucher: false,
     perks: ['Zájezd se vstupenkou na zápas nebo akci', 'Autorizovaný prodejce vstupenek', 'Termín udává datum zápasu', 'Rezervace přímo u FutbalTour'],
