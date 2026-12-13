@@ -322,7 +322,10 @@ export async function productView(db: D1Database, id: number) {
   const pt = partnerOf(store?.slug);
   const unit = pt.unit ?? '';
   const title = productTitle(p.name, info.ts ?? '', where0, p.price, p.seo_title, (info.va?.length ?? 0) > 1, unit);
-  const description = productDesc(p.seo_desc, name, info.h || p.excerpt || info.d || '', where0, p.price, pt.voucher !== false, unit);
+  // travel offers without any text (České kormidlo: empty excerpt) → board, transport and length of the cheapest term, e.g. "Polopenze, vlastní doprava, 7 nocí"
+  const nights = /(\d+)\s*(?:noc|noci|nocí)/.exec(info.va?.[0]?.[0] ?? '')?.[1];
+  const facts = [info.bo ? info.bo.charAt(0).toUpperCase() + info.bo.slice(1) : '', info.tr ?? '', nights ? `${nights} ${Number(nights) === 1 ? 'noc' : Number(nights) < 5 ? 'noci' : 'nocí'}` : ''].filter(Boolean).join(', ');
+  const description = productDesc(p.seo_desc, name, info.h || p.excerpt || info.d || facts, where0, p.price, pt.voucher !== false, unit);
   const offer = p.active ? {
     '@type': 'Offer', url, price: p.price, priceCurrency: 'CZK', availability: 'https://schema.org/InStock',
     ...(unit ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'CZK', unitText: unit.replace(/^za /, '') } } : {}),

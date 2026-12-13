@@ -10,7 +10,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n';
 function urlset(urls: U[]): string {
   return HEAD + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) => `\t<url>\n\t\t<loc>${esc(u.loc)}</loc>${u.mod ? `\n\t\t<lastmod>${u.mod}</lastmod>` : ''}\n\t</url>`).join('\n') + '\n</urlset>';
+    urls.map((u) => `\t<url>\n\t\t<loc>${esc(u.loc).replace(/%[0-9a-f]{2}/gi, (m) => m.toUpperCase())}</loc>${u.mod ? `\n\t\t<lastmod>${u.mod}</lastmod>` : ''}\n\t</url>`).join('\n') + '\n</urlset>';
 }
 const latest = (urls: U[]) => urls.reduce((m, u) => (u.mod > m ? u.mod : m), '');
 

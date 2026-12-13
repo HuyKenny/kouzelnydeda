@@ -67,6 +67,7 @@ jobs:
           STATE_KEY: ${{ secrets.STATE_KEY }}
           GH_TOKEN: ${{ github.token }}
       - name: Import + render + deploy
+        timeout-minutes: 120
         run: python3 -u scripts/static/build.py run --mode "$MODE"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
