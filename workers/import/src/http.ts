@@ -40,7 +40,7 @@ async function once(start: string, allowed: string | undefined, cond: { etag?: s
   const headers: Record<string, string> = { 'User-Agent': 'KouzelnyDedaFeedImporter/1.0 (+https://kouzelnydeda.cz)', 'Accept-Encoding': 'gzip' };
   if (cond.etag) headers['If-None-Match'] = cond.etag;
   if (cond.lastModified) headers['If-Modified-Since'] = cond.lastModified;
-  const signal = AbortSignal.timeout(240_000);
+  const signal = AbortSignal.timeout(900_000);
   for (let hop = 0; hop <= 5; hop++) {
     checkUrl(u, allowed);
     let res: Response;
