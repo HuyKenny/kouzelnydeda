@@ -28,6 +28,13 @@ def env(files):
 
 
 def d1(sql=None, file=None):
+    if os.environ.get('STATIC_DB'):   # static build (2026-11): the catalogue lives in the encrypted SQLite state, see scripts/static/d1local.py
+        sys.path.insert(0, str(ROOT / 'scripts' / 'static'))
+        import d1local
+        if sql:
+            return [{'results': d1local.query(sql)}]
+        d1local.run_file(file)
+        return [{'results': []}]
     e = env(['.cloudflare-credentials.env', '.kouzelnydeda-credentials.env'])
     ev = dict(os.environ, PATH=NODE + ':' + os.environ['PATH'], CLOUDFLARE_EMAIL=e['CF_EMAIL'], CLOUDFLARE_API_KEY=e['CF_GLOBAL_API_KEY'], CLOUDFLARE_ACCOUNT_ID=e['CF_ACCOUNT_ID'])
     a = ['npx', 'wrangler', 'd1', 'execute', 'DB', '--env', 'production', '--remote', '--json'] + (['--command', sql] if sql else ['--file', file])
@@ -104,7 +111,7 @@ def main():
         sql.append(f"INSERT INTO slugs (slug, kind, ref_id) VALUES ({esc(p['slug'])}, 'post', {mx});")
     if not sql:
         sys.exit('nothing to insert')
-    f = Path('/tmp/kdw/insert-posts.sql'); f.write_text('\n'.join(sql))
+    f = Path('/tmp/kdw/insert-posts.sql'); f.parent.mkdir(parents=True, exist_ok=True); f.write_text('\n'.join(sql))
     d1(file=str(f))
     print('done:', sum(x.startswith('INSERT INTO posts') for x in sql), 'inserted,', sum(x.startswith('UPDATE') for x in sql), 'updated')
 
