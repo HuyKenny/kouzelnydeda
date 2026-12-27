@@ -17,7 +17,7 @@ UA = 'KouzelnyDedaBot/1.0 (+https://kouzelnydeda.cz; affiliate partner catalogue
 def get(url, tries=3):
     for i in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40).read().decode('utf8', 'replace')
+            return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=25).read().decode('utf8', 'replace')
         except Exception:
             time.sleep(1.5 * (i + 1))
     return ''
@@ -47,11 +47,32 @@ print(len(products), 'products from CJ')
 
 def clean(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
 
+# Time budget (27. 12. 2026): from the GitHub runners the product pages answer slowly, the ~1 060 pages did not fit into the step's timeout and the
+# whole import (prices, new and expired offers) was lost. Past the budget the page text of an already known offer is taken from the state
+# (info of the last run), everything else (price, link, photos, availability) still comes fresh from CJ.
+import os, sqlite3
+T0, BUDGET = time.time(), float(os.environ.get('SCRAPE_BUDGET', '780'))
+old = {}
+if os.environ.get('STATIC_DB'):
+    try:
+        for e, i in sqlite3.connect(os.environ['STATIC_DB'], timeout=30).execute("SELECT ext_id, info FROM products WHERE source = 'firmanazazitky'"):
+            old[e] = json.loads(i or '{}')
+    except Exception as ex:
+        print('old texts unavailable:', ex)
+stats = {'fetched': 0, 'reused': 0}
+
 def scrape(pr):
     """CJ gives a 200-character teaser: the page adds the full text, the voucher validity and the term."""
     time.sleep(0.2)
     u = pr['link']
-    page = get(u)
+    prev = old.get(u.rstrip('/').split('/')[-1])
+    if prev and prev.get('d') and time.time() - T0 > BUDGET:
+        stats['reused'] += 1
+        page = ''
+    else:
+        stats['fetched'] += 1
+        prev = None
+        page = get(u)
     txt = clean(re.sub(r'<(script|style|noscript|nav|header|footer)[\s\S]*?</\1>', ' ', page)) if page else ''
     i = txt.find('Na co se budete těšit')
     desc = txt[i + 22:i + 22 + 2600] if i >= 0 else ''
@@ -59,7 +80,7 @@ def scrape(pr):
         k = desc.find(stop, 400)
         if k > 0: desc = desc[:k]
     lead = html.unescape(pr.get('description') or '').strip()
-    desc = re.sub(r'(?<=[.!?]) ', '\n', (desc or lead).strip())
+    desc = re.sub(r'(?<=[.!?]) ', '\n', (desc or (prev or {}).get('d') or lead).strip())
     valid = re.search(r'Platnost poukazu do (\d{1,2})\.(\d{1,2})\.(\d{4})', txt)
     meta = re.search(r'(Celoročně|Sezónně)[^.]*\.[^A-Z]*', txt)
     price = float(pr['price']['amount'] or 0)
@@ -71,6 +92,9 @@ def scrape(pr):
         base = re.sub(r'_\d+x\d+(?=\.\w+$)', '', m.rsplit('.', 1)[0]).lower()
         if base not in seen: seen.add(base); imgs.append(urllib.parse.quote(m, safe=':/%'))
     info = {'d': desc or lead, 'h': lead or None}
+    if prev:
+        if prev.get('ve'): info['ve'] = prev['ve']
+        if prev.get('pa'): info['pa'] = prev['pa']
     if valid: info['ve'] = '%s-%02d-%02d' % (valid[3], int(valid[2]), int(valid[1]))
     if meta: info['pa'] = [['Termín a rozsah', meta.group(0).strip(' .')]]
     types = pr.get('productType') or []
@@ -78,7 +102,7 @@ def scrape(pr):
             'excerpt': lead[:300], 'catText': f"{pr['title']} {' '.join(types)} {lead}", 'info': {k: v for k, v in info.items() if v}}
 
 with ThreadPoolExecutor(4) as ex: items = [x for x in ex.map(scrape, products) if x]
-print(len(items), 'products scraped')
+print(len(items), 'products scraped', stats, 'in %d s' % (time.time() - T0))
 if len(items) < 50: sys.exit('too few products — page layout changed?')
 import os
 creds = {}

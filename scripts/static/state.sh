@@ -20,9 +20,11 @@ case "${1:-}" in
     [ -f data/state.db ] || { echo "no state to save"; exit 1; }
     tar c data/state.db $(ls data/*.json 2>/dev/null) | gzip -6 \
       | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_KEY -out "$TMP"
-    gh release view state >/dev/null 2>&1 || gh release create state --title "build state (encrypted)" \
+    # api.github.com times out now and then (27. 12. 2026: a whole day of imports was lost) - retry before failing the build
+    retry() { local n; for n in 1 2 3 4 5; do "$@" && return 0; echo "retry $n/5: $1 $2" >&2; sleep $((n * 20)); done; return 1; }
+    gh release view state >/dev/null 2>&1 || retry gh release view state >/dev/null 2>&1 || gh release create state --title "build state (encrypted)" \
       --notes "Encrypted catalogue state between nightly builds (scripts/static/state.sh). Not a software release." --latest=false
-    gh release upload state "$TMP" --clobber
+    retry gh release upload state "$TMP" --clobber
     echo "state saved ($(du -h "$TMP" | cut -f1))"
     rm -f "$TMP" ;;
   *) echo "usage: $0 pull|push"; exit 2 ;;
