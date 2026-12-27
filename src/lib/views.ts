@@ -1,7 +1,7 @@
 // View models for each page type: data from D1 + SEO meta (title, description, canonical, prev/next, robots, JSON-LD)
 // matching the WordPress/Rank Math + child theme output. Templates only render what these return.
 import {
-  ancestry, biggestDiscounts, boxOffers, combos, endingSoon, latestPosts, listBy, listCategory, listGift, listPosts, loadCategory, loadPost, loadProduct, minPrice, popular,
+  ancestry, biggestDiscounts, boxOffers, combos, endingSoon, latestPosts, postsBySlugs, listBy, listCategory, listGift, listPosts, loadCategory, loadPost, loadProduct, minPrice, popular,
   postCat, search, similar, tree,
   type Card, type Cat, type PostCard, type Tree,
 } from './db';
@@ -17,6 +17,7 @@ import type { Info } from '../../workers/import/src/parse';
 import { catIcon } from './ikony';
 import { partner as partnerOf, partnerName } from './partners';
 import darky from '../data/darky.json';
+import souvisejici from '../data/souvisejici.json';
 
 export interface Gift { slug: string; name: string; h1: string; icon: string; il?: string; cats: string[]; max?: number; title: string; desc: string; intro: string; hub?: boolean; season?: string; body?: string; faq?: Array<{ q: string; a: string }> }
 export const GIFTS = darky.items as Gift[];
@@ -418,7 +419,10 @@ export async function postView(db: D1Database, id: number) {
   }
   const seed = `${boxCat?.id ?? 0}:${new Date().toISOString().slice(0, 10)}:${Math.floor(new Date().getUTCHours() / 6)}`;
   const box = boxCat ? await boxOffers(db, boxCat.id, seed) : [];
-  const more = post.type === 'post' ? await latestPosts(db, 3, post.id, post.cat_id) : [];
+  // pinned related articles first (scripts/portfolio/souvisejici.py: weakly linked articles within reach), then the newest of the category
+  const pinSlugs = post.type === 'post' ? ((souvisejici.clanky as Record<string, string[]>)[post.slug] ?? []).filter((s) => s !== post.slug) : [];
+  const [latest, pinned] = post.type === 'post' ? await Promise.all([latestPosts(db, 3, post.id, post.cat_id), postsBySlugs(db, pinSlugs)]) : [[], []];
+  const more = [...pinned, ...latest.filter((p) => !pinned.some((x) => x.id === p.id))].slice(0, 3);
   const meta: Meta = {
     title, description: post.seo_desc || clamp(stripTags(post.excerpt || post.content_html)),
     canonical: post.noindex ? undefined : (post.canonical || url), robots: robots(post.noindex === 1, post.seo_robots),

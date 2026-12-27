@@ -1,0 +1,480 @@
+{
+ "_zdroj": "scripts/portfolio/souvisejici.py 2026-12-27 (GSC position 5-20, <= 2 contextual internal links)",
+ "clanky": {
+  "7-tipu-na-nejlepsi-kempy-v-cesku-kde-si-uzijete-skvelou-dovolenou": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr",
+   "ferraty-v-rakousku-a-v-cesku-pro-zacatecniky"
+  ],
+  "adventni-kalendar-napady": [
+   "svatebni-dar-napady-a-kolik-dat",
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele"
+  ],
+  "bungee-jumping-v-cesku-kde-skocit-a-kolik-stoji": [
+   "ferraty-v-rakousku-a-v-cesku-pro-zacatecniky",
+   "nejlepsi-pamatky-v-cr-ktere-stoji-za-navstevu"
+  ],
+  "darek-k-50-narozeninam": [
+   "darek-k-narozeninam-zazitky"
+  ],
+  "darek-k-narozeninam-zazitky": [
+   "darek-pro-celou-rodinu-zazitky",
+   "darek-pro-tchyni-zazitky"
+  ],
+  "darek-k-vyroci-zazitky": [
+   "darek-pro-seniory-zazitky",
+   "darek-pro-sestru-zazitky"
+  ],
+  "darek-pro-babicku-zazitky": [
+   "vanocni-darek-pro-babicku",
+   "darek-pro-novomanzele-zazitky"
+  ],
+  "darek-pro-bratra-zazitky": [
+   "darek-pro-tchyni-zazitky",
+   "darek-pro-tchana-zazitky"
+  ],
+  "darek-pro-celou-rodinu-zazitky": [
+   "darek-pro-kamaradku-zazitky",
+   "darek-pro-syna-zazitky"
+  ],
+  "darek-pro-dceru-zazitky": [
+   "darek-pro-novomanzele-zazitky",
+   "zazitkovy-darek-jak-vybrat"
+  ],
+  "darek-pro-dedecka-zazitky": [
+   "darek-pro-sestru-zazitky",
+   "darek-pro-pritelkyni-zazitky"
+  ],
+  "darek-pro-dite-zazitek-nebo-hracka": [
+   "darek-pro-bratra-zazitky",
+   "darek-pro-tchana-zazitky"
+  ],
+  "darek-pro-kamarada-zazitky": [
+   "darek-pro-kamaradku-zazitky",
+   "darek-pro-seniory-zazitky"
+  ],
+  "darek-pro-kamaradku-zazitky": [
+   "zazitkovy-darek-jak-vybrat",
+   "darek-pro-syna-zazitky"
+  ],
+  "darek-pro-kolegyni-zazitky": [
+   "darek-pro-kamaradku-zazitky",
+   "darek-pro-syna-zazitky"
+  ],
+  "darek-pro-maminku-zazitky": [
+   "darek-pro-novomanzele-zazitky",
+   "zazitkovy-darek-jak-vybrat"
+  ],
+  "darek-pro-manzela-zazitky": [
+   "darek-k-vyroci-zazitky",
+   "darek-pro-sestru-zazitky"
+  ],
+  "darek-pro-manzelku-zazitky": [
+   "darek-pro-kamaradku-zazitky",
+   "darek-pro-syna-zazitky"
+  ],
+  "darek-pro-novomanzele-zazitky": [
+   "darek-pro-tchana-zazitky",
+   "zazitkovy-darek-jak-vybrat"
+  ],
+  "darek-pro-pritele-zazitky": [
+   "darek-pro-pritelkyni-zazitky",
+   "darek-pro-tchyni-zazitky"
+  ],
+  "darek-pro-pritelkyni-zazitky": [
+   "darek-pro-seniory-zazitky",
+   "darek-pro-sestru-zazitky"
+  ],
+  "darek-pro-seniory-zazitky": [
+   "darek-k-vyroci-zazitky",
+   "darek-pro-sestru-zazitky"
+  ],
+  "darek-pro-sestru-zazitky": [
+   "darek-pro-seniory-zazitky",
+   "darek-k-vyroci-zazitky"
+  ],
+  "darek-pro-sportovce-zazitek-nebo-vybaveni": [
+   "darek-pro-sestru-zazitky",
+   "darek-pro-pritelkyni-zazitky"
+  ],
+  "darek-pro-svagrovou-zazitky": [
+   "darek-pro-bratra-zazitky",
+   "darek-pro-tchana-zazitky"
+  ],
+  "darek-pro-syna-zazitky": [
+   "zazitkovy-darek-jak-vybrat",
+   "darek-pro-kamaradku-zazitky"
+  ],
+  "darek-pro-tatinka-zazitky": [
+   "darek-pro-seniory-zazitky",
+   "darek-k-vyroci-zazitky"
+  ],
+  "darek-pro-tchana-zazitky": [
+   "darek-pro-tchyni-zazitky",
+   "darek-pro-bratra-zazitky"
+  ],
+  "darek-pro-tchyni-zazitky": [
+   "darek-pro-celou-rodinu-zazitky",
+   "darek-pro-bratra-zazitky"
+  ],
+  "darek-pro-ucitelku-zazitky": [
+   "darek-pro-tchyni-zazitky",
+   "darek-pro-bratra-zazitky"
+  ],
+  "darek-pro-zenu-15-tipu-na-zazitky-co-ji-potesi": [
+   "darek-pro-pritelkyni-zazitky",
+   "darek-pro-celou-rodinu-zazitky"
+  ],
+  "darkove-zazitky-jak-vybrat": [
+   "zazitkovy-darek-jak-vybrat",
+   "darkovy-poukaz-na-masaz"
+  ],
+  "darkovy-poukaz-na-masaz": [
+   "masaz-pro-dva-parova-masaz",
+   "kolik-stoji-masaz-podle-typu"
+  ],
+  "darkovy-poukaz-na-pobyt": [
+   "darkovy-poukaz-na-masaz",
+   "zazitkovy-pobyt-tipy"
+  ],
+  "darkovy-poukaz-na-wellness": [
+   "darkovy-poukaz-na-masaz",
+   "wellness-pobyt-jak-vybrat-a-kam"
+  ],
+  "degustace-vina-pro-dva-tipy": [
+   "zazitky-pro-dva-pro-pary",
+   "romanticka-vecere-pro-dva-tipy"
+  ],
+  "finale-ligy-mistru-vstupenky-a-zajezdy": [
+   "kde-sledovat-fotbal-online-zdarma-legalni-live-streamy-serie-a-la-ligy-a-bundesligy-na-tv-tipsport",
+   "jak-funguje-zajezd-na-fotbalovy-zapas"
+  ],
+  "glamping-pro-dva-romanticke-tipy": [
+   "romanticky-pobyt-pro-dva-tipy",
+   "romanticka-vecere-pro-dva-tipy"
+  ],
+  "glamping-v-cesku-nejlepsi-tipy": [
+   "ferraty-v-rakousku-a-v-cesku-pro-zacatecniky"
+  ],
+  "jak-cestovat-bezpecne-v-nebezpecnych-oblastech": [
+   "jak-koupit-zazitkovy-voucher-bezpecne"
+  ],
+  "jak-funguje-zajezd-na-fotbalovy-zapas": [
+   "kde-sledovat-fotbal-online-zdarma-legalni-live-streamy-serie-a-la-ligy-a-bundesligy-na-tv-tipsport",
+   "pivni-lazne-jak-funguji-a-kolik-stoji"
+  ],
+  "jak-najit-nejlepsi-mista-pro-adrenalinove-sporty": [
+   "adrenalinove-zazitky-nejlepsi-tipy"
+  ],
+  "jak-najit-nejlepsi-mista-pro-behani": [
+   "jak-najit-nejlepsi-mista-pro-windsurfing"
+  ],
+  "jak-najit-nejlepsi-mista-pro-pozorovani-hvezd": [
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku"
+  ],
+  "jak-najit-nejlepsi-mista-pro-pozorovani-medvedu": [
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku",
+   "jak-najit-nejlepsi-mista-pro-windsurfing"
+  ],
+  "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku": [
+   "jak-najit-nejlepsi-mista-pro-windsurfing"
+  ],
+  "jak-najit-nejlepsi-mista-pro-pozorovani-velryb": [
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku",
+   "jak-najit-nejlepsi-mista-pro-windsurfing"
+  ],
+  "jak-najit-nejlepsi-mista-pro-pozorovani-zvirat": [
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku"
+  ],
+  "jak-najit-nejlepsi-mista-pro-surfovani": [
+   "jak-najit-nejlepsi-mista-pro-windsurfing",
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku"
+  ],
+  "jak-najit-nejlepsi-mista-pro-turistiku": [
+   "jak-najit-nejlepsi-mista-pro-windsurfing"
+  ],
+  "jak-najit-nejlepsi-mista-pro-windsurfing": [
+   "jak-najit-nejlepsi-mista-pro-pozorovani-ptaku"
+  ],
+  "jak-oslavit-vyroci-svatby-tipy-podle-let": [
+   "kolik-stoji-let-balonem",
+   "darek-k-vyroci-zazitky"
+  ],
+  "jak-se-chovat-v-mistnich-zvycich-a-tradicich": [
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "jak-si-uzit-cestovani-na-paraglajde": [
+   "paragliding-tandem-cena-a-podminky"
+  ],
+  "jak-si-uzit-cestovani-na-wakeboardu": [
+   "jak-si-uzit-dovolenou-na-lipne"
+  ],
+  "jak-si-uzit-dovolenou-na-sumave": [
+   "jak-si-uzit-dovolenou-na-lipne"
+  ],
+  "jak-si-uzit-dovolenou-v-beskydech": [
+   "jak-si-uzit-dovolenou-na-lipne"
+  ],
+  "jak-si-uzit-dovolenou-v-krusnych-horach": [
+   "jak-si-uzit-dovolenou-na-lipne",
+   "vanoce-na-horach"
+  ],
+  "jak-si-uzit-pobyt-na-zamku-v-cr": [
+   "zazitkovy-pobyt-tipy"
+  ],
+  "jak-si-uzit-romanticky-pobyt-v-telci": [
+   "romanticky-pobyt-pro-dva-tipy",
+   "romanticka-vecere-pro-dva-tipy"
+  ],
+  "jak-si-uzit-romanticky-vikend-v-karlovych-varech": [
+   "romanticka-vecere-pro-dva-tipy"
+  ],
+  "jak-si-uzit-vikendovy-pobyt-v-ceskem-raji": [
+   "pobyt-jako-darek-wellness-vikend",
+   "zazitkovy-pobyt-tipy"
+  ],
+  "jak-zvladnout-cestovani-s-mistnim-dopravnim-systemem": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr"
+  ],
+  "kam-na-dovolenou": [
+   "jak-si-uzit-dovolenou-na-lipne"
+  ],
+  "kde-sledovat-fotbal-online-zdarma-legalni-live-streamy-serie-a-la-ligy-a-bundesligy-na-tv-tipsport": [
+   "jak-funguje-zajezd-na-fotbalovy-zapas"
+  ],
+  "kolik-stoji-jizda-v-supercaru": [
+   "kolik-stoji-let-balonem",
+   "pivni-lazne-jak-funguji-a-kolik-stoji"
+  ],
+  "kolik-stoji-let-balonem": [
+   "kolik-stoji-jizda-v-supercaru",
+   "pivni-lazne-jak-funguji-a-kolik-stoji"
+  ],
+  "kolik-stoji-masaz-podle-typu": [
+   "masaz-pro-dva-parova-masaz",
+   "nejlepsi-pamatky-v-cr-ktere-stoji-za-navstevu"
+  ],
+  "kolik-stoji-zazitky-2026-cenik-podle-kategorii": [
+   "kolik-stoji-masaz-podle-typu",
+   "kolik-stoji-let-balonem"
+  ],
+  "lazensky-pobyt-jako-darek": [
+   "vanocni-pobyt-jako-darek",
+   "pobyt-jako-darek-wellness-vikend"
+  ],
+  "masaz-pro-dva-parova-masaz": [
+   "darkovy-poukaz-na-masaz",
+   "kolik-stoji-masaz-podle-typu"
+  ],
+  "nejlepsi-destinace-pro-letni-dovolenou-v-cr": [
+   "jak-si-uzit-dovolenou-na-lipne"
+  ],
+  "nejlepsi-mistni-jezera-a-vodni-nadrze-v-cr": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr",
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "nejlepsi-mistni-kempy-a-kempovani-v-cr": [
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr"
+  ],
+  "nejlepsi-mistni-turisticke-stezky-v-cr": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr"
+  ],
+  "nejlepsi-pamatky-v-cr-ktere-stoji-za-navstevu": [
+   "kolik-stoji-let-balonem",
+   "kolik-stoji-jizda-v-supercaru"
+  ],
+  "nejlepsi-rodinne-aktivity-v-cr": [
+   "darek-pro-celou-rodinu-zazitky"
+  ],
+  "nejlepsi-zpusoby-jak-najit-ubytovani-pro-rodiny-s-detmi": [
+   "darek-pro-celou-rodinu-zazitky"
+  ],
+  "nejlepsi-zpusoby-jak-se-spojit-s-mistnimi-lidmi": [
+   "nejlepsi-mistni-kempy-a-kempovani-v-cr",
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "novorocni-prani": [
+   "prani-k-svatbe"
+  ],
+  "originalni-texty-na-vanocni-a-novorocni-prani-pro-rok-2025": [
+   "originalni-darek-pro-muze"
+  ],
+  "pivni-lazne-jak-funguji-a-kolik-stoji": [
+   "kolik-stoji-jizda-v-supercaru",
+   "nejlepsi-pamatky-v-cr-ktere-stoji-za-navstevu"
+  ],
+  "pobyt-jako-darek-wellness-vikend": [
+   "wellness-pobyt-pro-dva",
+   "wellness-pobyt-jak-vybrat-a-kam"
+  ],
+  "pobyt-s-privatni-virivkou-a-saunou": [
+   "zazitkovy-pobyt-tipy",
+   "wellness-pobyt-jak-vybrat-a-kam"
+  ],
+  "pobyt-se-psem-nejlepsi-tipy": [
+   "zazitkovy-pobyt-tipy",
+   "romanticky-pobyt-pro-dva-tipy"
+  ],
+  "prani-k-narozeninam": [
+   "darek-k-narozeninam-zazitky"
+  ],
+  "prani-k-narozeninam-pro-muze": [
+   "darek-k-narozeninam-zazitky",
+   "prani-k-svatbe"
+  ],
+  "prani-k-narozeninam-pro-zenu": [
+   "darek-k-narozeninam-zazitky"
+  ],
+  "prani-k-svatku": [
+   "prani-k-svatbe"
+  ],
+  "prani-k-vyroci-svatby": [
+   "darek-k-vyroci-zazitky",
+   "prani-k-svatbe"
+  ],
+  "privatni-wellness-pro-dva-jak-vybrat": [
+   "wellness-pobyt-jak-vybrat-a-kam",
+   "wellness-pobyt-pro-dva"
+  ],
+  "romanticka-vecere-pro-dva-tipy": [
+   "romanticky-pobyt-pro-dva-tipy",
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele"
+  ],
+  "romanticky-pobyt-pro-dva-tipy": [
+   "wellness-pobyt-pro-dva",
+   "zazitky-pro-dva-pro-pary"
+  ],
+  "silvestr-na-horach": [
+   "vanoce-na-horach"
+  ],
+  "silvestrovsky-pobyt-pro-dva": [
+   "wellness-pobyt-pro-dva",
+   "romanticka-vecere-pro-dva-tipy"
+  ],
+  "skola-smyku-jak-probiha-a-kolik-stoji": [
+   "kolik-stoji-let-balonem",
+   "kolik-stoji-jizda-v-supercaru"
+  ],
+  "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele": [
+   "svatebni-dar-napady-a-kolik-dat",
+   "zazitky-pro-dva-pro-pary"
+  ],
+  "svatebni-dar-napady-a-kolik-dat": [
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele"
+  ],
+  "tandemovy-seskok-cena-a-prubeh": [
+   "paragliding-tandem-cena-a-podminky"
+  ],
+  "valentynsky-pobyt-pro-dva": [
+   "wellness-pobyt-pro-dva",
+   "romanticky-pobyt-pro-dva-tipy"
+  ],
+  "vanoce-v-slovinsku-nachazite-zde-udrzitelne-trhy-a-originalni-vanocni-vyzdobu-v-lublani-pohadkovou-vesnicku-a-vino-v-mariboru": [
+   "originalni-darek-pro-muze"
+  ],
+  "vanocni-darek-na-zazitek-tipy-pro-kazdeho": [
+   "darek-pro-novomanzele-zazitky"
+  ],
+  "vanocni-darek-pro-babicku": [
+   "vanocni-pobyt-jako-darek"
+  ],
+  "vanocni-darek-pro-maminku": [
+   "vanocni-darek-pro-babicku",
+   "vanocni-pobyt-jako-darek"
+  ],
+  "vanocni-darek-pro-muze-zazitky": [
+   "darek-pro-tchana-zazitky",
+   "darek-pro-novomanzele-zazitky"
+  ],
+  "vanocni-darek-pro-pritele-manzela": [
+   "darek-pro-pritelkyni-zazitky",
+   "vanocni-darek-pro-babicku"
+  ],
+  "vanocni-darek-pro-pritelkyni": [
+   "darek-pro-pritelkyni-zazitky",
+   "vanocni-darek-pro-babicku"
+  ],
+  "vanocni-darek-pro-rodice": [
+   "vanocni-pobyt-jako-darek",
+   "vanocni-darek-pro-babicku"
+  ],
+  "vanocni-darek-pro-syna-zazitky": [
+   "darek-pro-syna-zazitky",
+   "darek-pro-bratra-zazitky"
+  ],
+  "vanocni-darek-pro-tatinka": [
+   "vanocni-pobyt-jako-darek"
+  ],
+  "vanocni-darek-pro-zenu-zazitky": [
+   "darek-pro-tchana-zazitky",
+   "darek-pro-novomanzele-zazitky"
+  ],
+  "vanocni-darky-pro-zamestnance-zazitky": [
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele"
+  ],
+  "vanocni-pobyt-jako-darek": [
+   "pobyt-jako-darek-wellness-vikend",
+   "zazitkovy-pobyt-tipy"
+  ],
+  "vanocni-prani-anglicky": [
+   "prani-k-svatbe"
+  ],
+  "vanocni-prani-texty": [
+   "prani-k-svatbe"
+  ],
+  "vanocni-rande-zazitky-pro-dva": [
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele",
+   "zazitky-pro-dva-pro-pary"
+  ],
+  "vanocni-tradice-a-zvyky": [
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "vecere-doma-misto-restaurace": [
+   "romanticka-vecere-pro-dva-tipy",
+   "nejlepsi-mistni-restaurace-a-tradicni-jidla-v-cr"
+  ],
+  "vtipna-prani-k-narozeninam": [
+   "darek-k-narozeninam-zazitky"
+  ],
+  "wellness-na-vylet": [
+   "wellness-pobyt-jak-vybrat-a-kam"
+  ],
+  "wellness-pobyt-jak-vybrat-a-kam": [
+   "pobyt-jako-darek-wellness-vikend",
+   "wellness-pobyt-pro-dva"
+  ],
+  "wellness-pobyt-pro-dva": [
+   "romanticky-pobyt-pro-dva-tipy",
+   "pobyt-jako-darek-wellness-vikend"
+  ],
+  "wellness-vikend-jak-vybrat": [
+   "pobyt-jako-darek-wellness-vikend",
+   "wellness-pobyt-jak-vybrat-a-kam"
+  ],
+  "zazitek-jako-vanocni-darek": [
+   "darek-pro-celou-rodinu-zazitky",
+   "darek-pro-tchyni-zazitky"
+  ],
+  "zazitkovy-darek-jak-vybrat": [
+   "darek-pro-kamaradku-zazitky",
+   "darek-pro-syna-zazitky"
+  ],
+  "zazitkovy-darek-pro-babicku-a-dedu": [
+   "vanocni-darek-pro-babicku",
+   "darek-pro-seniory-zazitky"
+  ],
+  "zazitkovy-pobyt-tipy": [
+   "vanocni-pobyt-jako-darek"
+  ],
+  "zazitky-pro-deti-na-narozeniny": [
+   "darek-k-narozeninam-zazitky"
+  ],
+  "zazitky-pro-dva-pro-pary": [
+   "smyslne-darky-a-zazitky-pro-dva-napady-pro-dospele",
+   "masaz-pro-dva-parova-masaz"
+  ]
+ },
+ "kategorie": {}
+}

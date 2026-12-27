@@ -198,6 +198,13 @@ export async function latestPosts(db: D1Database, n = 3, exclude = 0, catId = 0)
   return (await db.prepare(`SELECT ${POST_CARD} FROM posts WHERE type = 'post' AND status = 'publish' AND noindex = 0 AND id <> ? ${catId ? 'AND cat_id = ?' : ''} ORDER BY published_at DESC LIMIT ?`)
     .bind(...[exclude, ...(catId ? [catId] : []), n]).all<PostCard>()).results;
 }
+/** Posts by slug in the given order (pinned related articles, src/data/souvisejici.json). */
+export async function postsBySlugs(db: D1Database, slugs: string[]): Promise<PostCard[]> {
+  if (!slugs.length) return [];
+  const rows = (await db.prepare(`SELECT ${POST_CARD} FROM posts WHERE type = 'post' AND status = 'publish' AND noindex = 0 AND slug IN (${slugs.map(() => '?').join(',')})`).bind(...slugs).all<PostCard>()).results;
+  const by = new Map(rows.map((r) => [r.slug, r]));
+  return slugs.map((s) => by.get(s)).filter((x): x is PostCard => !!x);
+}
 export async function postCat(db: D1Database, id: number) {
   return db.prepare('SELECT * FROM post_categories WHERE id = ?').bind(id).first<{ id: number; slug: string; name: string; description: string; count: number }>();
 }
