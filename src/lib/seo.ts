@@ -71,6 +71,13 @@ export function productTitle(name: string, short: string, where: string, price: 
     if (t.length <= 62) return t;
     if (`${b}${pr}`.length <= 62) return `${b}${pr}`;
   }
+  // variants of one offer share a long head and differ only in the last segment ("… – do Jilešovic za 2,5 hodiny"):
+  // keep that segment so their titles stay distinct (on-page audit 2. 1. 2027: 17 duplicate titles in a 2 000 sample)
+  const parts = base.split(/ [–-] |: /);
+  if (parts.length > 1) {
+    const last = parts[parts.length - 1]!.trim(), room = 62 - pr.length;
+    if (last.length >= 4 && last.length <= room - 14) return `${shorten(parts[0]!, room - last.length - 3)} – ${last}${pr}`;
+  }
   return `${shorten(base, 62 - pr.length)}${pr}`;
 }
 /** Whole sentences of the partner text that fit `room` characters (13. 12. 2026: the old cut at the last space/comma gave

@@ -8,7 +8,7 @@ import {
 import { isFiltered, parseFilters, toListQuery, toQuery, type FilterState } from './filters';
 import { BASE, comboMin, EXPIRED_KEEP_DAYS, OG_DEFAULT, PER_PAGE, POSTS_PER_PAGE, isoPrague } from './site';
 import {
-  BLOG_DESC, BLOG_TITLE, rmVars, categoryDesc, categoryTitle, cityDesc, cityTitle, clamp, comboDesc, comboTitle, productDesc, productTitle, paged, robots, withSite,
+  BLOG_DESC, BLOG_TITLE, rmVars, categoryDesc, categoryTitle, cityDesc, cityTitle, clamp, cut160, comboDesc, comboTitle, productDesc, productTitle, paged, robots, withSite,
 } from './seo';
 import { categoryFaq, categoryIntro, cityIntro, comboIntro, fallbackTarget, kindOf, SERVICE_CATS, themeTarget, type Kind } from './kd';
 import { cityName } from './cities';
@@ -239,7 +239,7 @@ export async function storeView(db: D1Database, slug: string, page: number, sp: 
   const crumbs: Crumb[] = [{ name: 'Domů', url: '/' }, { name: decode(st.name), url: base }];
   return {
     meta: {
-      title: paged(title, page), description: clamp(stripTags(st.description_html)), robots: filtered ? ['noindex', 'follow'] : robots(false),
+      title: paged(title, page), description: clamp(stripTags(st.description_html)) || cut160(`${decode(st.name)}: ${total.toLocaleString('cs-CZ')} nabídek partnera – zážitky, pobyty a vouchery. Porovnejte ceny a objednejte online, voucher přijde e-mailem.`), robots: filtered ? ['noindex', 'follow'] : robots(false),
       ...(filtered ? {} : { canonical: url }),
       ...(page > 1 && !filtered ? { prev: abs(pagePath(base, page - 1)) } : {}),
       ...(page < pages && !filtered ? { next: abs(pagePath(base, page + 1)) } : {}),
